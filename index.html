@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Raiyans Calculator</title>
+
+  <style>
+    body {
+      background: #d9d9d9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: #f4d000;
+      width: 340px;
+      padding: 20px;
+      border-radius: 35px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .screen {
+      background: #dfe8d8;
+      height: 80px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      padding: 10px;
+      font-size: 26px;
+      text-align: right;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border: 4px solid #333;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 55px;
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .number {
+      background: white;
+    }
+
+    .operator {
+      background: #234a8c;
+      color: white;
+    }
+
+    .equal {
+      background: #00a86b;
+      color: white;
+      grid-column: span 2;
+    }
+
+    .clear {
+      background: red;
+      color: white;
+    }
+
+    .fraction {
+      background: #00b7ff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <h1 style="text-align: center; margin: 0 0 15px; font-size: 24px; color: #333;">Raiyans Calculator</h1>
+  <div class="screen" id="screen">0</div>
+
+  <div class="buttons">
+    <button class="clear" onclick="clearScreen()">C</button>
+    <button class="operator" onclick="append('/')">÷</button>
+    <button class="operator" onclick="append('*')">×</button>
+    <button class="operator" onclick="append('-')">−</button>
+
+    <button class="number" onclick="append('7')">7</button>
+    <button class="number" onclick="append('8')">8</button>
+    <button class="number" onclick="append('9')">9</button>
+    <button class="operator" onclick="append('+')">+</button>
+
+    <button class="number" onclick="append('4')">4</button>
+    <button class="number" onclick="append('5')">5</button>
+    <button class="number" onclick="append('6')">6</button>
+    <button class="fraction" onclick="appendFraction()">a/b</button>
+
+    <button class="number" onclick="append('1')">1</button>
+    <button class="number" onclick="append('2')">2</button>
+    <button class="number" onclick="append('3')">3</button>
+    <button class="number" onclick="append('0')">0</button>
+
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  let screen = document.getElementById("screen");
+
+  function append(value) {
+    if (screen.innerText === "0") {
+      screen.innerText = value;
+    } else {
+      screen.innerText += value;
+    }
+  }
+
+  function appendFraction() {
+    append("/");
+  }
+
+  function clearScreen() {
+    screen.innerText = "0";
+  }
+
+  // GCD for simplifying fractions
+  function gcd(a, b) {
+    return b ? gcd(b, a % b) : a;
+  }
+
+  // Convert decimal to fraction
+  function toFraction(decimal) {
+    if (Number.isInteger(decimal)) {
+      return decimal.toString();
+    }
+
+    let denominator = 1000000;
+    let numerator = decimal * denominator;
+
+    let divisor = gcd(numerator, denominator);
+
+    numerator /= divisor;
+    denominator /= divisor;
+
+    return `${numerator}/${denominator}`;
+  }
+
+  function calculate() {
+    try {
+      let result = eval(screen.innerText);
+
+      screen.innerText = toFraction(result);
+
+    } catch {
+      screen.innerText = "Error";
+    }
+  }
+</script>
+
+</body>
+</html>
